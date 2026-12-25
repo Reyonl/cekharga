@@ -1,0 +1,71 @@
+{
+  "brand": {
+    "name": "cekharga.id",
+    "tagline": "Review Produk Harga Terjangkau 🛒",
+    "tiktok": "@cekharga.id",
+    "instagram": "@cekharga.id",
+    "threads": "@cekharga.id"
+  },
+  "affiliate": {
+    "shopee_id": "11353252252",
+    "links": [
+      {
+        "id": "sample-1",
+        "url": "https://shopee.co.id/product/XXXXX/XXXXX?from=affiliate&afs_click_id=YOUR_AFFILIATE_CLICK_ID",
+        "name": "Organizer Kulkas Serbaguna",
+        "category": "rumah-tangga",
+        "price": 15000,
+        "original_price": 25000,
+        "rating": 4.5,
+        "sold": 1200,
+        "image_url": "https://cf.shopee.co.id/file/XXXX",
+        "hook": "Harga ini gak akan abis lagi!",
+        "cta": "Klik link di bio buat beli sekarang!"
+      },
+      {
+        "id": "sample-2",
+        "url": "https://shopee.co.id/product/XXXXX/XXXXX?from=affiliate&afs_click_id=YOUR_AFFILIATE_CLICK_ID",
+        "name": "Alat Cuci Sayur Praktis",
+        "category": "dapur",
+        "price": 12000,
+        "original_price": 20000,
+        "rating": 4.7,
+        "sold": 890,
+        "image_url": "https://cf.shopee.co.id/file/XXXX",
+        "hook": "Cuci sayur jadi 3x lebih cepat!",
+        "cta": "Link lengkap di bio!"
+      }
+    ]
+  },
+  "templates": {
+    "hooks": [
+      "Harga ini tidak akan abis lagi!",
+      "5 produk ini wajib punya!",
+      "Review jujur: worth it atau gak?",
+      "Harga murah tapi kualitas oke!",
+      "Cek dulu sebelum beli!",
+      "Produk viral yang lagi ramai dibeli!",
+      "Promo gede-gedean hari ini!",
+      "Wajib tahu sebelum checkout!"
+    ],
+    "cta": [
+      "Link di bio buat beli sekarang!",
+      "Tinggal klik link di bawah!",
+      "Beli di Shopee/TikTok Shop sekarang!",
+      "Detail lengkap + link di bio!",
+      "Jangan sampai kehabisan! Klik sekarang!"
+    ],
+    "hashtags": [
+      "#cekharga",
+      "#reviewproduk",
+      "#hargaterbaru",
+      "#fyp",
+      "#shopeeaffiliate",
+      "#tiktokshop",
+      "#promo",
+      "#diskon",
+      "#murah",
+      "#wajibpunya"
+    ]
+  }
+}

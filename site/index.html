@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Harga — Review Produk Harga Terjangkau</title>
+  <meta name="description" content="Review produk harga terjangkau. Cek sebelum beli! ✨" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Cek Harga</span>
+      </div>
+      <nav class="nav">
+        <a href="#products">Produk</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Review Produk <span class="highlight">Harga Terjangkau</span></h1>
+      <p>Temukan produk berkualitas dengan harga bersahabat. Cek sebelum beli!</p>
+      <a href="#products" class="btn-primary">Lihat Produk →</a>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products-section">
+    <div class="container">
+      <h2>Produk Pilihan</h2>
+      <p class="subtitle">Pilih kategori favoritmu</p>
+      
+      <!-- Category Tabs -->
+      <div class="category-tabs">
+        <button class="tab active" data-category="semua">Semua</button>
+        <button class="tab" data-category="rumah-tangga">Rumah Tangga</button>
+        <button class="tab" data-category="dapur">Dapur</button>
+        <button class="tab" data-category="skincare">Skincare</button>
+        <button class="tab" data-category="gadget">Gadget</button>
+        <button class="tab" data-category="kebutuhan-anak">Anak</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="product-grid">
+        <!-- Sample Products (replace with real data) -->
+        <article class="product-card" data-category="rumah-tangga">
+          <div class="product-image">
+            <div class="image-placeholder">🏠</div>
+          </div>
+          <div class="product-info">
+            <h3>Organizer Kulkas Serbaguna</h3>
+            <div class="price-info">
+              <span class="price">Rp 15.000</span>
+              <span class="original-price">Rp 25.000</span>
+              <span class="discount">-40%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.5 (1.2rb terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="dapur">
+          <div class="product-image">
+            <div class="image-placeholder">🍳</div>
+          </div>
+          <div class="product-info">
+            <h3>Alat Cuci Sayur Praktis</h3>
+            <div class="price-info">
+              <span class="price">Rp 12.000</span>
+              <span class="original-price">Rp 20.000</span>
+              <span class="discount">-40%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.7 (890 terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="skincare">
+          <div class="product-image">
+            <div class="image-placeholder">✨</div>
+          </div>
+          <div class="product-info">
+            <h3>Sheet Mask Aloe Vera</h3>
+            <div class="price-info">
+              <span class="price">Rp 8.500</span>
+              <span class="original-price">Rp 15.000</span>
+              <span class="discount">-43%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.6 (2.1rb terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="gadget">
+          <div class="product-image">
+            <div class="image-placeholder">📱</div>
+          </div>
+          <div class="product-info">
+            <h3>Holder HP Magnetic Mini</h3>
+            <div class="price-info">
+              <span class="price">Rp 9.000</span>
+              <span class="original-price">Rp 18.000</span>
+              <span class="discount">-50%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.4 (650 terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="kebutuhan-anak">
+          <div class="product-image">
+            <div class="image-placeholder">🧸</div>
+          </div>
+          <div class="product-info">
+            <h3>Mainan Edukasi Kayu</h3>
+            <div class="price-info">
+              <span class="price">Rp 25.000</span>
+              <span class="original-price">Rp 45.000</span>
+              <span class="discount">-44%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.8 (320 terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="rumah-tangga">
+          <div class="product-image">
+            <div class="image-placeholder">🧹</div>
+          </div>
+          <div class="product-info">
+            <h3>Pel Lantai Multifungsi</h3>
+            <div class="price-info">
+              <span class="price">Rp 35.000</span>
+              <span class="original-price">Rp 60.000</span>
+              <span class="discount">-42%</span>
+            </div>
+            <div class="product-meta">
+              <span class="rating">⭐ 4.5 (1.5rb terjual)</span>
+            </div>
+            <a href="#" class="btn-affiliate">Beli di Shopee →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2>Tentang Cek Harga</h2>
+      <p>Cek Harga adalah platform review produk harga terjangkau. Kami membantu kamu menemukan produk berkualitas dengan harga bersahabat dari berbagai e-commerce besar di Indonesia.</p>
+      <p>Setiap produk yang kami review sudah melalui proses kurasi ketat untuk memastikan kualitas dan harga yang adil.</p>
+      <div class="social-links">
+        <a href="https://tiktok.com/@cekharga.id" class="social-btn">TikTok</a>
+        <a href="https://instagram.com/cekharga.id" class="social-btn">Instagram</a>
+        <a href="https://threads.net/@cekharga.id" class="social-btn">Threads</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🛒</span>
+          <span>Cek Harga</span>
+        </div>
+        <p class="footer-tagline">Review Produk Harga Terjangkau 🛒</p>
+        <div class="footer-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">Kontak</a>
+        </div>
+        <p class="copyright">© 2025 CekHarga.id. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Category filter
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.product-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const category = tab.dataset.category;
+        cards.forEach(card => {
+          if (category === 'semua' || card.dataset.category === category) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
