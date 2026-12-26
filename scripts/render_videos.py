@@ -42,6 +42,9 @@ def render_one(script: dict, out: Path) -> bool:
     rating = script.get("rating")
     sold = script.get("sold")
 
+    # Harga 0/tidak ada -> jangan tampilkan "Rp 0", ganti CTA
+    price_text = price if price not in ("", "Rp 0", "Rp 0.0", None) else "Cek harga terbaru di link!"
+
     def sold_fmt(n):
         if not n:
             return ""
@@ -52,11 +55,13 @@ def render_one(script: dict, out: Path) -> bool:
     filters = [
         dt(script["hook"], 64, cx, "(h-text_h)/2-480", color="yellow", t_begin=0, t_end=4),
         dt(script["product"], 56, cx, "(h-text_h)/2-200", t_begin=4, t_end=8),
-        dt(price + ("  " + disc if disc else ""), 72, cx, "(h-text_h)/2+60", color="yellow", t_begin=8, t_end=12),
-        dt(f"Rating {rating}  |  {sold_fmt(sold)} terjual" if rating else "", 44, cx, "(h-text_h)/2+240", t_begin=12, t_end=15),
+        dt(price_text + ("  " + disc if disc else ""), 72, cx, "(h-text_h)/2+60", color="yellow", t_begin=8, t_end=12),
         dt(script["cta"], 48, cx, "h-360", color="lime", t_begin=12, t_end=15),
         dt("@cekharga.id", 36, cx, "h-100", color="white@0.8", t_begin=0, t_end=15, boxcolor="black@0.3"),
     ]
+    if rating:
+        filters.insert(4, dt(f"Rating {rating}  |  {sold_fmt(sold)} terjual", 44, cx, "(h-text_h)/2+240", t_begin=12, t_end=15))
+    filters = [f for f in filters if f]
 
     vf = ",".join(filters)
     cmd = [

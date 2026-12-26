@@ -3,3 +3,9 @@ __pycache__/
 output/videos/
 output/scripts/
 .DS_Store
+
+# Scraping intermediate
+link_map.json
+page_test.html
+parsed_products.json
+product_pages.json
