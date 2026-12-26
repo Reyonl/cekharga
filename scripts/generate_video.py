@@ -25,20 +25,28 @@ def make_script(p, tpl, idx):
     if p.get("original_price") and p["original_price"] > p.get("price", 0):
         pct = round((p["original_price"] - p["price"]) / p["original_price"] * 100)
         discount = f"-{pct}%"
-    hook = p.get("hook") or random.choice(tpl["hooks"])
-    cta = p.get("cta") or random.choice(tpl["cta"])
+    # Harga 0 = tidak ada data -> null, jangan pernah render "Rp 0"
+    price = fmt_price(p["price"]) if p.get("price") else None
+    orig = fmt_price(p["original_price"]) if p.get("original_price") else None
+    # hook/cta kosong -> pakai template (deterministik, urutan katalog)
+    hook = p.get("hook") or tpl["hooks"][idx % len(tpl["hooks"])]
+    cta = p.get("cta") or tpl["cta"][idx % len(tpl["cta"])]
+    if price:
+        caption = f"{p['name']} cuma {price}! {discount} {hook} {cta}".strip()
+    else:
+        caption = f"{p['name']} — cek harga terbaru di link! {hook} {cta}".strip()
     return {
         "id": p["id"],
         "product": p["name"],
         "category": p.get("category", ""),
-        "price": fmt_price(p["price"]),
-        "original_price": fmt_price(p["original_price"]) if p.get("original_price") else None,
+        "price": price,
+        "original_price": orig,
         "discount": discount,
         "rating": p.get("rating"),
         "sold": p.get("sold"),
         "hook": hook,
         "cta": cta,
-        "caption": f"{p['name']} cuma {fmt_price(p['price'])}! {discount} {hook} {cta}",
+        "caption": caption,
         "hashtags": " ".join(tpl["hashtags"]),
         "affiliate_url": p["url"],
     }

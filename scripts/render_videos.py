@@ -25,6 +25,21 @@ def esc(s: str) -> str:
     )
 
 
+def wrap(text: str, max_chars: int, max_lines: int = 3) -> str:
+    """Greedy word wrap -> up to max_lines lines joined by real newlines."""
+    words = str(text).split()
+    lines, cur = [], ""
+    for w in words:
+        if not cur or len(cur) + 1 + len(w) <= max_chars:
+            cur = w if not cur else cur + " " + w
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return "\n".join(lines[:max_lines])
+
+
 def dt(text, fontsize, x, y, color="white", boxcolor="black@0.45", t_begin=0.0, t_end=15.0, borderw=14):
     """One drawtext filter segment. x/y use (w-text_w)/2 style centering when needed."""
     return (
@@ -33,6 +48,21 @@ def dt(text, fontsize, x, y, color="white", boxcolor="black@0.45", t_begin=0.0, 
         f"box=1:boxcolor={boxcolor}:boxborderw={borderw}:"
         f"enable='between(t,{t_begin},{t_end})'"
     )
+
+
+def dt_lines(text, fontsize, x, y_expr, color="white", boxcolor="black@0.45",
+             t_begin=0.0, t_end=15.0, borderw=14):
+    """Multiple drawtext filters, one per line, block-centered around y_expr."""
+    lines = str(text).split("\n")
+    n = len(lines)
+    spacing = fontsize + 2 * borderw + 8
+    out = []
+    for i, line in enumerate(lines):
+        off = (i - (n - 1) / 2) * spacing
+        y = f"({y_expr}){off:+.0f}"
+        out.append(dt(line, fontsize, x, y, color=color, boxcolor=boxcolor,
+                      t_begin=t_begin, t_end=t_end, borderw=borderw))
+    return out
 
 
 def render_one(script: dict, out: Path) -> bool:
@@ -52,15 +82,14 @@ def render_one(script: dict, out: Path) -> bool:
         return f"{n/1000:.1f}rb" if n >= 1000 else str(int(n))
 
     cx = "(w-text_w)/2"
-    filters = [
-        dt(script["hook"], 64, cx, "(h-text_h)/2-480", color="yellow", t_begin=0, t_end=4),
-        dt(script["product"], 56, cx, "(h-text_h)/2-200", t_begin=4, t_end=8),
-        dt(price_text + ("  " + disc if disc else ""), 72, cx, "(h-text_h)/2+60", color="yellow", t_begin=8, t_end=12),
-        dt(script["cta"], 48, cx, "h-360", color="lime", t_begin=12, t_end=15),
-        dt("@cekharga.id", 36, cx, "h-100", color="white@0.8", t_begin=0, t_end=15, boxcolor="black@0.3"),
-    ]
+    filters = []
+    filters += dt_lines(wrap(script["hook"], 30), 64, cx, "(h-text_h)/2-480", color="yellow", t_begin=0, t_end=4)
+    filters += dt_lines(wrap(script["product"], 34), 56, cx, "(h-text_h)/2-200", t_begin=4, t_end=8)
+    filters += [dt(price_text + ("  " + disc if disc else ""), 72, cx, "(h-text_h)/2+60", color="yellow", t_begin=8, t_end=12)]
+    filters += dt_lines(wrap(script["cta"], 40), 48, cx, "h-360", color="lime", t_begin=12, t_end=15)
+    filters += [dt("@cekharga.id", 36, cx, "h-100", color="white@0.8", t_begin=0, t_end=15, boxcolor="black@0.3")]
     if rating:
-        filters.insert(4, dt(f"Rating {rating}  |  {sold_fmt(sold)} terjual", 44, cx, "(h-text_h)/2+240", t_begin=12, t_end=15))
+        filters.append(dt(f"Rating {rating}  |  {sold_fmt(sold)} terjual", 44, cx, "(h-text_h)/2+240", t_begin=12, t_end=15))
     filters = [f for f in filters if f]
 
     vf = ",".join(filters)
